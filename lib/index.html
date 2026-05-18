@@ -1,0 +1,569 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+    <title>Sherlin S R | Portfolio</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Fira+Code:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+
+        *{
+            margin:0;
+            padding:0;
+            box-sizing:border-box;
+            scroll-behavior:smooth;
+        }
+
+        body{
+            font-family: 'Fira Code', monospace;
+            background:#050816;
+            color:white;
+            overflow-x:hidden;
+        }
+
+        body::before{
+            content:'';
+            position:fixed;
+            width:100%;
+            height:100%;
+            background:
+            linear-gradient(rgba(255,255,255,0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255,255,255,0.03) 1px, transparent 1px);
+
+            background-size:40px 40px;
+            z-index:-1;
+        }
+
+        nav{
+            width:100%;
+            padding:20px 8%;
+            display:flex;
+            justify-content:space-between;
+            align-items:center;
+            position:sticky;
+            top:0;
+            background:#050816ee;
+            backdrop-filter:blur(10px);
+            border-bottom:1px solid #1a1a1a;
+            z-index:1000;
+        }
+
+        .logo{
+            color:#00ffae;
+            font-size:22px;
+            font-weight:600;
+        }
+
+        nav ul{
+            display:flex;
+            list-style:none;
+            gap:30px;
+        }
+
+        nav ul li a{
+            text-decoration:none;
+            color:white;
+            transition:0.3s;
+        }
+
+        nav ul li a:hover{
+            color:#00ffae;
+        }
+
+        .hero{
+            min-height:100vh;
+            display:flex;
+            align-items:center;
+            justify-content:center;
+            padding:50px 8%;
+        }
+
+        .hero-content{
+            width:100%;
+            max-width:1200px;
+            border:1px solid #222;
+            border-radius:20px;
+            padding:40px;
+            background:#0b1020;
+            box-shadow:0 0 30px rgba(0,255,174,0.1);
+        }
+
+        .terminal-top{
+            display:flex;
+            gap:10px;
+            margin-bottom:30px;
+        }
+
+        .circle{
+            width:14px;
+            height:14px;
+            border-radius:50%;
+        }
+
+        .red{background:#ff5f56;}
+        .yellow{background:#ffbd2e;}
+        .green{background:#27c93f;}
+
+        .whoami{
+            color:#00ffae;
+            margin-bottom:20px;
+            font-size:18px;
+        }
+
+        h1{
+            font-size:80px;
+            line-height:1.1;
+            margin-bottom:20px;
+            background:linear-gradient(to right,#00c6ff,#a044ff);
+            -webkit-background-clip:text;
+            -webkit-text-fill-color:transparent;
+        }
+
+        .role{
+            font-size:28px;
+            color:#cccccc;
+            margin-bottom:30px;
+        }
+
+        .about{
+            color:#bdbdbd;
+            line-height:1.8;
+            max-width:700px;
+            margin-bottom:30px;
+            font-size:18px;
+        }
+
+        .skills{
+            margin-bottom:30px;
+        }
+
+        .skills p{
+            margin:12px 0;
+            color:#00ffae;
+        }
+
+        .info{
+            margin-top:20px;
+        }
+
+        .info p{
+            margin:15px 0;
+            color:#d1d1d1;
+            word-break:break-word;
+        }
+
+        .buttons{
+            margin-top:40px;
+            display:flex;
+            gap:20px;
+            flex-wrap:wrap;
+        }
+
+        .btn{
+            padding:16px 35px;
+            border-radius:12px;
+            text-decoration:none;
+            font-size:18px;
+            transition:0.3s;
+        }
+
+        .primary{
+            background:linear-gradient(to right,#00c6ff,#0072ff);
+            color:white;
+        }
+
+        .secondary{
+            border:1px solid #444;
+            color:white;
+        }
+
+        .btn:hover{
+            transform:translateY(-5px);
+        }
+
+        section{
+            padding:80px 8%;
+        }
+
+        .section-title{
+            color:#00ffae;
+            margin-bottom:40px;
+            font-size:35px;
+        }
+
+        .cards{
+            display:grid;
+            grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+            gap:30px;
+        }
+
+        .card{
+            background:#0b1020;
+            border:1px solid #1f1f1f;
+            padding:30px;
+            border-radius:20px;
+            transition:0.3s;
+        }
+
+        .card:hover{
+            transform:translateY(-10px);
+            border-color:#00ffae;
+        }
+
+        .card h3{
+            margin-bottom:20px;
+            color:#00c6ff;
+        }
+
+        .card p{
+            color:#bdbdbd;
+            line-height:1.8;
+        }
+
+        footer{
+            text-align:center;
+            padding:30px;
+            border-top:1px solid #1a1a1a;
+            color:#888;
+        }
+
+        @media(max-width:768px){
+
+            nav{
+                padding:15px 5%;
+            }
+
+            .logo{
+                font-size:18px;
+            }
+
+            nav ul{
+                display:none;
+            }
+
+            .hero{
+                padding:20px 5%;
+            }
+
+            .hero-content{
+                padding:20px;
+                border-radius:15px;
+            }
+
+            .whoami{
+                font-size:14px;
+            }
+
+            h1{
+                font-size:42px;
+                line-height:1.2;
+                word-break:break-word;
+            }
+
+            .role{
+                font-size:18px;
+                margin-bottom:20px;
+            }
+
+            .about{
+                font-size:15px;
+                line-height:1.7;
+            }
+
+            .skills p{
+                font-size:14px;
+            }
+
+            .info p{
+                font-size:14px;
+            }
+
+            .buttons{
+                flex-direction:column;
+            }
+
+            .btn{
+                width:100%;
+                text-align:center;
+                padding:14px;
+                font-size:16px;
+            }
+
+            section{
+                padding:60px 5%;
+            }
+
+            .section-title{
+                font-size:28px;
+            }
+
+            .cards{
+                grid-template-columns:1fr;
+            }
+
+            .card{
+                padding:20px;
+            }
+
+            .card h3{
+                font-size:20px;
+            }
+
+            .card p{
+                font-size:14px;
+            }
+
+            footer{
+                font-size:13px;
+                padding:20px;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <nav>
+
+        <div class="logo">>_ Sherlin S R</div>
+
+        <ul>
+            <li><a href="#">Home</a></li>
+            <li><a href="#about">About</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+
+    </nav>
+
+    <section class="hero">
+
+        <div class="hero-content">
+
+            <div class="terminal-top">
+                <div class="circle red"></div>
+                <div class="circle yellow"></div>
+                <div class="circle green"></div>
+            </div>
+
+            <p class="whoami">
+                sherlin@portfolio:~$ whoami
+            </p>
+
+            <h1>Sherlin S R</h1>
+
+            <p class="role">
+                2nd Year CSE Student
+            </p>
+
+            <p class="about">
+                Passionate Computer Science Engineering student learning Java, Web Development and Problem Solving.
+                I solve LeetCode problems daily and continuously improve my development skills.
+            </p>
+
+            <div class="skills">
+
+                <p>> Java Programming</p>
+                <p>> HTML & CSS</p>
+                <p>> Problem Solving</p>
+                <p>> Learning Full Stack Development</p>
+
+            </div>
+
+            <div class="info">
+
+                <p>📍 Mar Ephraem College of Engineering</p>
+
+                <p>
+                    📧
+                    <a
+                    href="mailto:sherlinsyles28@gmail.com"
+                    style="color:#00c6ff;text-decoration:none;">
+
+                    sherlinsyles28@gmail.com
+
+                    </a>
+                </p>
+
+                <p>
+                    🔗
+                    <a
+                    href="https://www.linkedin.com/in/sherlin-sr-5654823ab/"
+                    target="_blank"
+                    style="color:#00c6ff;text-decoration:none;">
+
+                    LinkedIn Profile
+
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="buttons">
+
+                <a href="#projects" class="btn primary">
+                    View Projects
+                </a>
+
+                <a
+                href="mailto:sherlinsyles28@gmail.com"
+                class="btn secondary">
+                    Contact Me
+                </a>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="about">
+
+        <h2 class="section-title">> About Me</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Student</h3>
+
+                <p>
+                    I am a 2nd year Computer Science Engineering student passionate about coding and technology.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Problem Solving</h3>
+
+                <p>
+                    I solve coding problems daily on LeetCode to improve logical thinking and DSA skills.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Web Development</h3>
+
+                <p>
+                    Currently learning frontend development using HTML, CSS and JavaScript.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="projects">
+
+        <h2 class="section-title">> Projects</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Portfolio Website</h3>
+
+                <p>
+                    Personal responsive portfolio website using HTML and CSS.
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>LeetCode Practice</h3>
+
+                <p>
+                    Total Solved: 38<br>
+                    Easy: 17<br>
+                    Medium: 17<br>
+                    Hard: 4<br>
+                    Acceptance Rate: 88%
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Upcoming Projects</h3>
+
+                <p>
+                    More Java and Web Development projects coming soon.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <section id="contact">
+
+        <h2 class="section-title">> Contact Me</h2>
+
+        <div class="cards">
+
+            <div class="card">
+
+                <h3>Email</h3>
+
+                <p>
+                    <a
+                    href="mailto:sherlinsyles28@gmail.com"
+                    style="color:#00c6ff;text-decoration:none;">
+
+                    sherlinsyles28@gmail.com
+
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>LinkedIn</h3>
+
+                <p>
+                    <a
+                    href="https://www.linkedin.com/in/sherlin-sr-5654823ab/"
+                    target="_blank"
+                    style="color:#00c6ff;text-decoration:none;">
+
+                    View LinkedIn Profile
+
+                    </a>
+                </p>
+
+            </div>
+
+            <div class="card">
+
+                <h3>Availability</h3>
+
+                <p>
+                    Open to internships, learning opportunities and collaborations.
+                </p>
+
+            </div>
+
+        </div>
+
+    </section>
+
+    <footer>
+
+        © 2026 Sherlin S R | Portfolio Website
+
+    </footer>
+
+</body>
+</html>
